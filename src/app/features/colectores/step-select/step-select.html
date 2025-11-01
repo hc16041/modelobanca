@@ -1,0 +1,32 @@
+<div class="payment-container">
+  <h1>Pagar Servicios (Colectores)</h1>
+
+  <div class="search-bar">
+    <input type="text" [(ngModel)]="searchTerm" placeholder="Buscar empresa o servicio..." />
+    <button class="btn-search">Buscar</button>
+  </div>
+
+  <section class="payment-section">
+    <h2>Servicios Favoritos</h2>
+    <div class="card-grid">
+      @for (fav of favorites; track fav.id) {
+      <div class="service-card" (click)="selectColector(fav)">
+        <div class="service-icon">{{ fav.icon }}</div>
+        <strong>{{ fav.name }}</strong>
+      </div>
+      }
+    </div>
+  </section>
+
+  <section class="payment-section">
+    <h2>Seleccionar por Categoría</h2>
+    <div class="card-grid">
+      @for (cat of categories; track cat.name) {
+      <div class="service-card category" (click)="selectColector(cat.colectores[0])">
+        <div class="service-icon">{{ cat.icon }}</div>
+        <strong>{{ cat.name }}</strong>
+      </div>
+      }
+    </div>
+  </section>
+</div>

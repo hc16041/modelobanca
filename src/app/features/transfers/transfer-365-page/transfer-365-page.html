@@ -1,0 +1,124 @@
+<div class="form-container">
+  <h1>Transfer365</h1>
+  <p>Envía dinero a otros bancos del sistema financiero, 24/7.</p>
+
+  <form [formGroup]="transfer365Form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="fromAccount">Cuenta de Origen</label>
+      <select id="fromAccount" formControlName="fromAccount" class="form-control">
+        <option [ngValue]="null" disabled>Selecciona una cuenta...</option>
+        @for (acc of userAccounts; track acc.id) {
+        <option [ngValue]="acc.id">
+          {{ acc.name }} ({{ acc.number }}) - Saldo: {{ acc.balance | currency }}
+        </option>
+        }
+      </select>
+      @if (fc['fromAccount'].touched && fc['fromAccount'].invalid) {
+      <div class="validation-error">Debes seleccionar una cuenta de origen.</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="toBank">Banco de Destino</label>
+      <select id="toBank" formControlName="toBank" class="form-control">
+        <option [ngValue]="null" disabled>Selecciona un banco...</option>
+        @for (bank of bankList; track bank.id) {
+        <option [ngValue]="bank.id">
+          {{ bank.name }}
+        </option>
+        }
+      </select>
+      @if (fc['toBank'].touched && fc['toBank'].invalid) {
+      <div class="validation-error">Debes seleccionar un banco de destino.</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="toProductType">Tipo de Producto Destino</label>
+      <select id="toProductType" formControlName="toProductType" class="form-control">
+        @for (type of productTypes; track type) {
+        <option [ngValue]="type">
+          {{ type }}
+        </option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="toProductNumber">Número de Producto Destino</label>
+      <input
+        type="text"
+        id="toProductNumber"
+        formControlName="toProductNumber"
+        class="form-control"
+        placeholder="Ej. 1234567890"
+      />
+      @if (fc['toProductNumber'].touched && fc['toProductNumber'].errors) {
+      <div class="validation-error">
+        @if (fc['toProductNumber'].errors!['required']) {
+        <span>El número de producto es requerido.</span>
+        } @if (fc['toProductNumber'].errors!['pattern']) {
+        <span>Solo se admiten números.</span>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="toHolderName">Nombre del Titular de la Cuenta</label>
+      <input
+        type="text"
+        id="toHolderName"
+        formControlName="toHolderName"
+        class="form-control"
+        placeholder="Nombre completo como aparece en la cuenta"
+      />
+      @if (fc['toHolderName'].touched && fc['toHolderName'].errors) {
+      <div class="validation-error">
+        @if (fc['toHolderName'].errors!['required']) {
+        <span>El nombre es requerido.</span>
+        } @if (fc['toHolderName'].errors!['minlength']) {
+        <span>Debe ser un nombre válido.</span>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Monto a Transferir ($)</label>
+      <input
+        type="number"
+        id="amount"
+        formControlName="amount"
+        class="form-control"
+        placeholder="0.00"
+      />
+      @if (fc['amount'].touched && fc['amount'].errors) {
+      <div class="validation-error">
+        @if (fc['amount'].errors!['required']) {
+        <span>El monto es requerido.</span>
+        } @if (fc['amount'].errors!['min']) {
+        <span>El monto debe ser mayor a $0.</span>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="description">Descripción (Opcional)</label>
+      <input
+        type="text"
+        id="description"
+        formControlName="description"
+        class="form-control"
+        placeholder="Ej. Pago de alquiler"
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="transfer365Form.invalid">
+        Continuar
+      </button>
+    </div>
+  </form>
+</div>

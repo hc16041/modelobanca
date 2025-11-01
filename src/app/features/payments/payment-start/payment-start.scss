@@ -1,0 +1,120 @@
+@use 'sass:color';
+
+/* Variables */
+$primary-color: #008a4c;
+$card-bg: #ffffff;
+$border-color: #eef1f4;
+$text-primary: #333;
+$text-secondary: #777;
+
+.payment-container {
+  max-width: 900px;
+  margin: 0 auto;
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: 2rem;
+  }
+}
+
+.search-bar {
+  display: flex;
+  margin-bottom: 2.5rem;
+
+  input {
+    flex-grow: 1;
+    padding: 0.9rem 1.2rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px 0 0 8px;
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 2px rgba(0, 138, 76, 0.2);
+    }
+  }
+
+  .btn-search {
+    padding: 0.9rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: $primary-color;
+    color: white;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    &:hover {
+      background-color: color.adjust($primary-color, $lightness: -5%);
+    }
+  }
+}
+
+.payment-section {
+  margin-bottom: 2.5rem;
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+    /* Colores de iconos */
+    &.electric {
+      color: #f39c12;
+    }
+    &.water {
+      color: #3498db;
+    }
+    &.telecom {
+      color: #9b59b6;
+    }
+    &.education {
+      color: #e74c3c;
+    }
+  }
+
+  strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  small {
+    font-size: 0.85rem;
+    color: $text-secondary;
+  }
+
+  &.category {
+    strong {
+      margin-top: 0.5rem; // Ajuste para tarjetas de categoría sin <small>
+    }
+  }
+}

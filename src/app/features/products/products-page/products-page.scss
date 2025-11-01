@@ -1,0 +1,232 @@
+@use 'sass:color';
+
+/* --- Variables de Estilo --- */
+$primary-color: #008a4c; // Verde Fedebanking
+$secondary-color: #6c757d;
+$border-color: #e0e4e8;
+$card-bg: #ffffff;
+$page-bg: #f4f7fa;
+$text-primary: #212529;
+$text-secondary: #5a6168;
+$expense-color: #d9534f; // Rojo para cargos
+$income-color: #008a4c; // Verde para abonos
+
+/* --- Layout Principal --- */
+.product-page-container {
+  display: flex;
+  flex-wrap: wrap; // Permite que se ajuste en pantallas pequeñas
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.product-list-column {
+  flex: 1; // Ocupa 1 parte
+  min-width: 350px; // Ancho mínimo de la lista
+  max-width: 500px; // Ancho máximo
+}
+
+.product-detail-column {
+  flex: 2; // Ocupa 2 partes (más grande)
+  min-width: 400px;
+  background: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  align-self: flex-start; // Se alinea arriba
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 1.5rem;
+}
+
+/* --- Estilos de la Tarjeta de Producto --- */
+.product-card {
+  background: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border-left: 5px solid $border-color;
+
+  &:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
+    transform: translateY(-3px);
+  }
+
+  &.active {
+    border-left-color: $primary-color;
+    box-shadow: 0 4px 12px rgba($primary-color, 0.15);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    span {
+      font-size: 0.9rem;
+      color: $text-secondary;
+    }
+  }
+
+  .card-body {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    .balance-item {
+      small {
+        display: block;
+        font-size: 0.8rem;
+        color: $text-secondary;
+        margin-bottom: 4px;
+      }
+      strong {
+        display: block;
+        font-size: 1.4rem;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .card-footer {
+    font-size: 0.85rem;
+    color: $text-secondary;
+    margin-bottom: 1rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid $border-color;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+}
+
+/* --- Estilos de la Vista de Detalle --- */
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .detail-balance {
+    text-align: right;
+    small {
+      display: block;
+      font-size: 0.9rem;
+      color: $text-secondary;
+    }
+    strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: $primary-color;
+    }
+  }
+}
+
+.detail-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  .search-bar {
+    flex-grow: 1;
+  }
+  input,
+  select {
+    padding: 0.75rem 1rem;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+/* --- Estilos de la Tabla --- */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  th,
+  td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid $border-color;
+  }
+  th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: $text-secondary;
+    background-color: #f9fafb;
+  }
+  td {
+    font-size: 0.9rem;
+    color: $text-primary;
+    &.charge {
+      color: $expense-color;
+      font-weight: 500;
+    }
+    &.credit {
+      color: $income-color;
+      font-weight: 500;
+    }
+  }
+  .no-results {
+    text-align: center;
+    padding: 2rem;
+    color: $text-secondary;
+  }
+}
+
+/* --- Botones y utilidades --- */
+.align-right {
+  text-align: right;
+}
+
+.btn {
+  padding: 0.75rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &.btn-primary {
+    background-color: $primary-color;
+    color: white;
+    &:hover {
+      background-color: color.adjust($primary-color, $lightness: -7%);
+    }
+  }
+  &.btn-secondary {
+    background-color: #f0f2f5;
+    color: $text-primary;
+    border: 1px solid $border-color;
+    &:hover {
+      background-color: #e4e7eb;
+    }
+  }
+  &.btn-download {
+    background-color: #f0f2f5;
+    color: $text-primary;
+  }
+}

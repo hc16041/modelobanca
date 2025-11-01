@@ -1,0 +1,144 @@
+<div class="product-page-container">
+  <div class="product-list-column">
+    <h1>Mis Productos</h1>
+
+    @for (product of products; track product.id) {
+    <div
+      class="product-card"
+      [class.active]="product.id === selectedProduct?.id"
+      (click)="selectProduct(product)"
+    >
+      <div class="card-header">
+        <h3>{{ product.name }}</h3>
+        <span>{{ product.number }}</span>
+      </div>
+
+      @if (product.type === 'Cuenta de Ahorros') {
+      <div class="card-body">
+        <div class="balance-item">
+          <small>Saldo Disponible</small>
+          <strong>{{ product.balance | currency }}</strong>
+        </div>
+        <div class="balance-item align-right">
+          <small>Saldo Flotante</small>
+          <strong>{{ product.details.saldoFlotante | currency }}</strong>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-secondary" (click)="transfer($event, product.id)">Transferir</button>
+        <button class="btn btn-primary">Ver Movimientos</button>
+      </div>
+      } @if (product.type === 'Tarjeta de Crédito') {
+      <div class="card-body">
+        <div class="balance-item">
+          <small>Pago Mínimo</small>
+          <strong>{{ product.details.pagoMinimo | currency }}</strong>
+        </div>
+        <div class="balance-item align-right">
+          <small>Pago de Contado</small>
+          <strong>{{ product.details.pagoContado | currency }}</strong>
+        </div>
+      </div>
+      <div class="card-footer">
+        <small
+          >Fecha Límite de Pago: {{ product.details.fechaLimite | date : 'dd MMM yyyy' }}</small
+        >
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-secondary" (click)="payCard($event, product.id)">
+          Pagar Tarjeta
+        </button>
+        <button class="btn btn-primary">Ver Movimientos</button>
+      </div>
+      } @if (product.type === 'Préstamo') {
+      <div class="card-body">
+        <div class="balance-item">
+          <small>Saldo Pendiente</small>
+          <strong>{{ product.balance | currency }}</strong>
+        </div>
+        <div class="balance-item align-right">
+          <small>Próxima Cuota</small>
+          <strong>{{ product.details.proximaCuota | currency }}</strong>
+        </div>
+      </div>
+      <div class="card-footer">
+        <small>Próximo Pago: {{ product.details.fechaPago | date : 'dd MMM yyyy' }}</small>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-secondary" (click)="payLoan($event, product.id)">
+          Abonar a Capital
+        </button>
+        <button class="btn btn-primary">Ver Detalles</button>
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+  @if (selectedProduct) {
+  <div class="product-detail-column">
+    <div class="detail-header">
+      <h2>Movimientos de {{ selectedProduct.name }}</h2>
+      <div class="detail-balance">
+        <small>Saldo Disponible</small>
+        <strong>{{ selectedProduct.balance | currency }}</strong>
+      </div>
+    </div>
+
+    <div class="detail-controls">
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="Buscar transacción..."
+        [(ngModel)]="searchTerm"
+        (input)="filterTransactions()"
+      />
+
+      <select class="date-filter">
+        <option value="30">Últimos 30 días</option>
+        <option value="60">Últimos 60 días</option>
+        <option value="mes">Mes anterior</option>
+      </select>
+
+      <button class="btn btn-download" (click)="downloadStatement()">Descargar (PDF)</button>
+    </div>
+
+    <div class="table-container">
+      <table class="transaction-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Descripción</th>
+            <th class="align-right">Cargos</th>
+            <th class="align-right">Abonos</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tx of filteredTransactions; track tx.id) {
+          <tr>
+            <td>{{ tx.date | date : 'dd/MM/yyyy' }}</td>
+            <td>{{ tx.description }}</td>
+            <td class="align-right charge">
+              {{ tx.charge ? (tx.charge | currency : '$' : 'symbol' : '1.2-2') : '' }}
+            </td>
+            <td class="align-right credit">
+              {{ tx.credit ? (tx.credit | currency : '$' : 'symbol' : '1.2-2') : '' }}
+            </td>
+          </tr>
+          } @if (filteredTransactions.length === 0) {
+          <tr>
+            <td colspan="4" class="no-results">
+              {{
+                searchTerm
+                  ? 'No hay resultados para "' + searchTerm + '"'
+                  : 'No hay movimientos para mostrar.'
+              }}
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  }
+</div>

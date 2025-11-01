@@ -1,0 +1,81 @@
+@if (selectedColector$ | async; as colector) {
+<div class="form-container">
+  <div class="form-header">
+    <button class="btn-back" (click)="goBack()">← Volver</button>
+    <h1>Pagar {{ colector.name }}</h1>
+    <p>Ingresa los datos para realizar tu pago.</p>
+  </div>
+
+  <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="fromAccount">Cuenta de Origen</label>
+      <select id="fromAccount" formControlName="fromAccount" class="form-control">
+        <option [ngValue]="null" disabled>Selecciona una cuenta...</option>
+        @for (acc of userAccounts; track acc.id) {
+        <option [ngValue]="acc.id">
+          {{ acc.name }} ({{ acc.number }}) - Saldo: {{ acc.balance | currency }}
+        </option>
+        }
+      </select>
+      @if ( paymentForm.controls['fromAccount'].touched &&
+      paymentForm.controls['fromAccount'].invalid ) {
+      <div class="validation-error">Debes seleccionar una cuenta.</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label [for]="colector.id">{{ colector.npeLabel }}</label>
+      <div class="input-with-button">
+        <input
+          type="text"
+          [id]="colector.id"
+          formControlName="npe"
+          class="form-control"
+          [placeholder]="'Ingresa el ' + colector.npeLabel"
+        />
+        <button
+          type="button"
+          class="btn-consultar"
+          (click)="consultarSaldo()"
+          [disabled]="isConsulting"
+        >
+          {{ isConsulting ? '...' : 'Consultar Saldo' }}
+        </button>
+      </div>
+      @if (paymentForm.controls['npe'].touched && paymentForm.controls['npe'].invalid) {
+      <div class="validation-error">El {{ colector.npeLabel }} es requerido.</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Monto a Pagar ($)</label>
+      <input
+        type="number"
+        id="amount"
+        formControlName="amount"
+        class="form-control"
+        placeholder="0.00"
+        [readonly]="consultedBalance !== undefined"
+      />
+
+      @if (consultedBalance) {
+      <div class="consulted-balance-info">Monto adeudado: {{ consultedBalance | currency }}</div>
+      } @if (paymentForm.controls['amount'].touched && paymentForm.controls['amount'].errors) {
+      <div class="validation-error">
+        @if (paymentForm.controls['amount'].errors!['required']) {
+        <span>El monto es requerido.</span>
+        } @if (paymentForm.controls['amount'].errors!['min']) {
+        <span>El monto debe ser mayor a $0.</span>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="paymentForm.invalid">
+        Continuar
+      </button>
+    </div>
+  </form>
+</div>
+}

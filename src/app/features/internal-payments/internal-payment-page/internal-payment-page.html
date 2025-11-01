@@ -1,0 +1,92 @@
+@if (productToPay) {
+<div class="form-container">
+  <div class="form-header">
+    <button class="btn-back" (click)="goBack()">← Volver a Mis Productos</button>
+    <h1>Pagar {{ productToPay.name }}</h1>
+    <p>Paga tu producto usando tus cuentas de ahorro.</p>
+  </div>
+
+  <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="fromAccount">Cuenta de Origen</label>
+      <select id="fromAccount" formControlName="fromAccount" class="form-control">
+        <option [ngValue]="null" disabled>Selecciona una cuenta...</option>
+        @for (acc of userAccounts; track acc.id) {
+        <option [ngValue]="acc.id">
+          {{ acc.name }} ({{ acc.number }}) - Saldo: {{ acc.balance | currency }}
+        </option>
+        }
+      </select>
+      @if (fc['fromAccount'].touched && fc['fromAccount'].invalid) {
+      <div class="validation-error">Debes seleccionar una cuenta de origen.</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de Pago</label>
+
+      @if (productToPay.type === 'Tarjeta de Crédito') {
+      <div class="radio-group">
+        <label>
+          <input type="radio" value="minimo" formControlName="paymentType" />
+          Pago Mínimo ({{ productToPay.pagoMinimo | currency }})
+        </label>
+        <label>
+          <input type="radio" value="contado" formControlName="paymentType" />
+          Pago de Contado ({{ productToPay.pagoContado | currency }})
+        </label>
+        <label>
+          <input type="radio" value="other" formControlName="paymentType" />
+          Otro Monto
+        </label>
+      </div>
+      } @if (productToPay.type === 'Préstamo') {
+      <div class="radio-group">
+        <label>
+          <input type="radio" value="cuota" formControlName="paymentType" />
+          Pagar Cuota ({{ productToPay.proximaCuota | currency }})
+        </label>
+        <label>
+          <input type="radio" value="capital" formControlName="paymentType" />
+          Abono a Capital
+        </label>
+        <label>
+          <input type="radio" value="other" formControlName="paymentType" />
+          Otro Monto
+        </label>
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Monto a Pagar ($)</label>
+      <input
+        type="number"
+        id="amount"
+        formControlName="amount"
+        class="form-control"
+        placeholder="0.00"
+      />
+      @if (fc['amount'].touched && fc['amount'].errors) {
+      <div class="validation-error">
+        @if (fc['amount'].errors!['required']) {
+        <span>El monto es requerido.</span>
+        } @if (fc['amount'].errors!['min']) {
+        <span>El monto debe ser mayor a $0.</span>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="paymentForm.invalid">
+        Confirmar Pago
+      </button>
+    </div>
+  </form>
+</div>
+} @else {
+<div class="form-container">
+  <p>Cargando datos del producto...</p>
+</div>
+}

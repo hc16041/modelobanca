@@ -1,0 +1,49 @@
+/* Usando los colores de la imagen */
+:host {
+  display: block;
+  height: 100%;
+  background-color: #fdfdfd;
+  border-right: 1px solid #e0e0e0;
+}
+
+.sidebar-header {
+  padding: 1.5rem 1.2rem;
+  .logo {
+    max-width: 140px;
+  }
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-top: 1rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    padding: 0.9rem 1.5rem;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    font-size: 1rem;
+    border-left: 4px solid transparent;
+
+    .icon {
+      margin-right: 12px;
+      font-size: 1.2rem;
+    }
+
+    &:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Esta es la clase que Angular añade al enlace activo */
+    &.active {
+      background-color: #e6f7f0; /* Un verde muy pálido */
+      color: #008a4c; /* Color verde de Fedebanking */
+      border-left: 4px solid #008a4c;
+      font-weight: 700;
+    }
+  }
+}

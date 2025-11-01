@@ -1,0 +1,75 @@
+/* Estilos para la pantalla de confirmación (Paso 2)
+  (Estos estilos son similares a los del wizard de colectores)
+*/
+.confirm-container {
+  .summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+    background: #f9fafb;
+    border: 1px solid #e0e4e8;
+    border-radius: 8px;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #e0e4e8;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      span {
+        font-size: 1rem;
+        color: #5a6168; // gris
+      }
+
+      strong {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #212529; // negro
+      }
+
+      .summary-amount {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #008a4c; // verde
+      }
+    }
+  }
+}
+
+/* Estilo para el botón "Volver" */
+.form-header {
+  margin-bottom: 2rem;
+  position: relative;
+
+  .btn-back {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    background: none;
+    border: none;
+    font-size: 0.9rem;
+    color: #008a4c;
+    cursor: pointer;
+    font-weight: 500;
+  }
+}
+
+/* Estilo para el mensaje de error de consulta */
+.alert {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+  text-align: center;
+  font-weight: 500;
+
+  &.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+}

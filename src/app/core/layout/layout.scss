@@ -1,0 +1,16 @@
+.layout-container {
+  display: flex;
+  height: 100vh;
+  background-color: #f4f7fa; // Un gris claro para el fondo
+}
+
+.layout-sidebar {
+  width: 260px;
+  flex-shrink: 0; // Evita que el sidebar se encoja
+}
+
+.layout-content {
+  flex-grow: 1; // Ocupa el resto del espacio
+  padding: 2.5rem;
+  overflow-y: auto; // Permite scroll si el contenido es largo
+}

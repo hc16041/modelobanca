@@ -1,0 +1,106 @@
+@switch (formStep) { @case (1) {
+<div class="form-container">
+  <h1>Abono de Remesa Familiar</h1>
+  <p>Ingresa los datos de tu remesa para abonarla a tu cuenta.</p>
+
+  <form [formGroup]="remesaForm" (ngSubmit)="onConsultar()">
+    <div class="form-group">
+      <label for="remesadora">Remesadora</label>
+      <select id="remesadora" formControlName="remesadora" class="form-control">
+        @for (rem of remesadoras; track rem.id) {
+        <option [ngValue]="rem.id">{{ rem.name }}</option>
+        }
+      </select>
+      @if (fc['remesadora'].touched && fc['remesadora'].invalid) {
+      <div class="validation-error">Debes seleccionar una remesadora.</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="codigoRemesa">Código de Remesa (MTCN)</label>
+      <input
+        type="text"
+        id="codigoRemesa"
+        formControlName="codigoRemesa"
+        class="form-control"
+        placeholder="Ingresa el código"
+      />
+      @if (fc['codigoRemesa'].touched && fc['codigoRemesa'].errors) {
+      <div class="validation-error">
+        @if (fc['codigoRemesa'].errors?.['required']) { El código es requerido. } @if
+        (fc['codigoRemesa'].errors?.['minlength']) { El código parece muy corto. }
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="toAccount">Abonar a Cuenta</label>
+      <select id="toAccount" formControlName="toAccount" class="form-control">
+        @for (acc of userAccounts; track acc.id) {
+        <option [ngValue]="acc.id">
+          {{ acc.name }} ({{ acc.number }}) - Saldo: {{ acc.balance | currency }}
+        </option>
+        }
+      </select>
+      @if (fc['toAccount'].touched && fc['toAccount'].invalid) {
+      <div class="validation-error">Debes seleccionar una cuenta.</div>
+      }
+    </div>
+
+    @if (consultaError) {
+    <div class="alert alert-danger">
+      {{ consultaError }}
+    </div>
+    }
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="remesaForm.invalid || isConsulting">
+        @if (isConsulting) {
+        <span>Consultando...</span>
+        } @else {
+        <span>Consultar Remesa</span>
+        }
+      </button>
+    </div>
+  </form>
+</div>
+} @case (2) { @if (remesaDetails) {
+<div class="form-container confirm-container">
+  <div class="form-header">
+    <button class="btn-back" (click)="goBack()">← Editar</button>
+    <h1>Confirmar Abono</h1>
+    <p>Revisa los detalles de la remesa antes de abonarla a tu cuenta.</p>
+  </div>
+
+  <ul class="summary-list">
+    <li>
+      <span>Monto a Recibir:</span>
+      <strong class="summary-amount"
+        >{{ remesaDetails.monto | currency }} {{ remesaDetails.moneda }}</strong
+      >
+    </li>
+    <li>
+      <span>Remitente:</span>
+      <strong>{{ remesaDetails.remitente }}</strong>
+    </li>
+    <li>
+      <span>Ciudad de Origen:</span>
+      <strong>{{ remesaDetails.ciudadOrigen }}</strong>
+    </li>
+    <li>
+      <span>Abonar a Cuenta:</span>
+      <strong>{{ fc['toAccount'].value | uppercase }}</strong>
+    </li>
+  </ul>
+
+  <div class="form-actions">
+    <button type="button" class="btn btn-primary" (click)="onConfirmarAbono()">
+      Confirmar Abono
+    </button>
+  </div>
+</div>
+} @else {
+<div class="form-container">
+  <p>Error al cargar los datos. <a (click)="goBack()">Volver a intentar</a></p>
+</div>
+} } }

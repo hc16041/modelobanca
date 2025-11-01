@@ -1,0 +1,46 @@
+@if (paymentData$ | async; as data) {
+<div class="form-container confirm-container">
+  <div class="form-header">
+    <button class="btn-back" (click)="goBack()">← Editar</button>
+    <h1>Confirmar Pago</h1>
+    <p>Revisa los detalles de la transacción antes de confirmar.</p>
+  </div>
+
+  <ul class="summary-list">
+    <li>
+      <span>Servicio:</span>
+      <strong>{{ data.colector?.name }}</strong>
+    </li>
+    <li>
+      <span>{{ data.colector?.npeLabel }}:</span>
+      <strong>{{ data.npe }}</strong>
+    </li>
+    <li>
+      <span>Desde:</span>
+      <strong>Cuenta de Ahorros ({{ data.accountNumber }})</strong>
+    </li>
+    <li>
+      <span>Monto a Pagar:</span>
+      <strong class="summary-amount">{{ data.amount | currency }}</strong>
+    </li>
+  </ul>
+
+  <div class="form-group token-group">
+    <label for="token">Token de Seguridad</label>
+    <input
+      type="text"
+      id="token"
+      class="form-control"
+      [(ngModel)]="token"
+      placeholder="Ingresa el token de 6 dígitos"
+    />
+    @if (tokenError) {
+    <div class="validation-error">El token es inválido.</div>
+    }
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn btn-primary" (click)="confirm()">Confirmar Pago</button>
+  </div>
+</div>
+}

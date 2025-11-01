@@ -1,0 +1,134 @@
+/* Variables de color */
+$card-bg: #ffffff;
+$border-color: #eef1f4;
+$text-primary: #333;
+$text-secondary: #777;
+$expense: #d9534f;
+$income: #5cb85c;
+
+.dashboard-header {
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: 2rem;
+  }
+}
+
+.product-carousel {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+
+  .product-card {
+    flex: 1;
+    padding: 1.5rem;
+    border-radius: 12px;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    /* Colores de las tarjetas */
+    &.account {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+    }
+    &.credit-card {
+      background: linear-gradient(135deg, #6610f2, #4a0aa8);
+    }
+    &.loan {
+      background: linear-gradient(135deg, #28a745, #1a6c2e);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .account-number {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+    .balance-label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    .balance-amount {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+  }
+}
+
+.activity-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+
+  .summary-card {
+    background: $card-bg;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .chart-placeholder {
+    height: 250px;
+    display: grid;
+    place-items: center;
+    background: #f9f9f9;
+    border-radius: 8px;
+    color: $text-secondary;
+  }
+
+  .activity-list {
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      .movement {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid $border-color;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .movement-details {
+          strong {
+            display: block;
+            color: $text-primary;
+            font-size: 0.95rem;
+          }
+          small {
+            color: $text-secondary;
+            font-size: 0.85rem;
+          }
+        }
+
+        .movement-amount {
+          font-weight: 600;
+          font-size: 1rem;
+          &.income {
+            color: $income;
+          }
+          &.expense {
+            color: $expense;
+          }
+        }
+      }
+    }
+  }
+}

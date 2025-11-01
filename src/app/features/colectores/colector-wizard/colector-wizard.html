@@ -1,0 +1,13 @@
+<div class="wizard-container">
+  <div [ngSwitch]="currentStep$ | async">
+    <app-step-select *ngSwitchCase="1"></app-step-select>
+
+    <app-step-form *ngSwitchCase="2"></app-step-form>
+
+    <app-step-confirm *ngSwitchCase="3"></app-step-confirm>
+
+    <div *ngSwitchDefault>
+      <p>Error en el flujo. <a (click)="resetWizard()">Reiniciar</a></p>
+    </div>
+  </div>
+</div>
